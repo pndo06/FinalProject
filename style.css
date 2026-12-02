@@ -32,3 +32,84 @@ select { font: inherit; max-width: 100%; padding: .3rem; }
 .city-bar { fill: #a4b9c5; }
 .city-bar.selected { fill: #185b8a; stroke: #123e59; stroke-width: 2; }
 #city-detail { min-height: 3.2em; }
+
+.map-section {
+  margin: 30px 0;
+}
+
+#city-map {
+  width: 100%;
+  max-width: 850px;
+  margin: 20px auto;
+}
+
+#city-map svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.country {
+  fill: #e8ecef;
+  stroke: white;
+  stroke-width: 0.5px;
+}
+
+.city-marker {
+  fill: #de4321;
+  fill-opacity: 0.65;
+  stroke: white;
+  stroke-width: 1.5px;
+  cursor: pointer;
+  transition: fill-opacity 0.2s;
+}
+
+.city-marker:hover,
+.city-marker.selected {
+  fill-opacity: 1;
+  stroke: #333;
+  stroke-width: 2.5px;
+}
+
+.city-label {
+  font-size: 12px;
+  fill: #555;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.city-label.selected-label {
+  fill: #de4321;
+  font-weight: 700;
+}
+
+.city-comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+    margin-top: 20px;
+}
+
+.map-container,
+.chart-container {
+    min-width: 0;
+}
+
+#city-map,
+#city-chart {
+    width: 100%;
+}
+
+#city-map svg,
+#city-chart svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+@media (max-width: 700px) {
+    .city-comparison {
+        grid-template-columns: 1fr;
+    }
+}

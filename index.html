@@ -8,6 +8,7 @@
         <link rel="stylesheet" href="style.css?v=cities1">
         <script type="module" src="vis.js?v=temperature1"></script>
         <script type="module" src="cities.js?v=copy2"></script>
+        <script type="module" src="city_map.js"></script>
     </head>
     
     <body>
@@ -18,18 +19,33 @@
         
         <main>
             <p class="introduction">How do air-quality conditions in Shanghai, Los Angeles, and Reykjavík compare—and how is that different from global warming? Start with a measured local pollutant, then explore the separate temperature trajectories below.</p>
-            <section aria-labelledby="cities-heading">
-                <h2 id="cities-heading">Three cities: annual PM2.5 in 2023</h2>
+            <section class="city-section">
+                <h2>Three cities: annual PM2.5 in 2023</h2>
+                
                 <label for="city-select">Highlight a city:</label>
                 <select id="city-select" disabled>
                     <option value="Shanghai">Shanghai, China</option>
                     <option value="Los Angeles">Los Angeles, USA</option>
                     <option value="Reykjavík">Reykjavík, Iceland</option>
                 </select>
+                
                 <p id="city-status" role="status">Loading city air-quality data…</p>
-                <div id="city-chart"></div>
-                <p id="city-detail" aria-live="polite"></p>
+                
+                <div class="city-comparison">
+                    <div class="map-container">
+                        <h3>City Locations</h3>
+                        <p>Hover over a city to see its PM2.5 level.</p>
+                        <div id="city-map"></div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>PM2.5 Comparison</h3>
+                        <div id="city-chart"></div>
+                        <p id="city-detail" aria-live="polite"></p>
+                    </div>
+                </div>
             </section>
+
             <section class="controls">
                 <h2 id="temperature-heading">Global Average: three emissions scenarios</h2>
                 <p>Compare the trajectories, then inspect a year. The vertical scale stays fixed when you hide scenarios.</p>

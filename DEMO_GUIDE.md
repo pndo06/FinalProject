@@ -5,7 +5,7 @@ Public source: https://github.com/pndo06/FinalProject
 
 ## Before recording
 
-Opening frame: **Two Possible Futures**; **Phuong Do · Saketh Birru** (names supplied by the team); **https://pndo06.github.io/FinalProject/**. Confirm the complete team roster before recording: these are the only names supplied explicitly; do not omit another team member. Randall Bassig has not been added to the credits without confirmation.
+Opening frame: **Two Possible Futures**; **Phuong Do · Saketh Birru · Randall Bassig** (complete roster confirmed by the team); **https://pndo06.github.io/FinalProject/**.
 
 Use the published website at 1440 × 900 or 1280 × 800, browser zoom 100%. Refresh to start with Shanghai, 2100, and all three scenarios. Close the air-quality and data details. Keep the browser text sharp and narration clear. The timed outline below targets **110 seconds**, approximately 250 spoken words at a comfortable pace with short pauses. Time a practice read; the actual exported video must remain below 120 seconds. The timestamps are an editing plan, not a measured recording.
 
@@ -37,7 +37,7 @@ If the geographic round trip feels rushed, click Reykjavík and say that it upda
 
 ## Unscripted showcase outline — nine minutes total
 
-Use these as cue points, not a script to read. Every actual team member must speak. Split the first five minutes across the confirmed roster; with three people, give one person the pitch/data, one the first plot, and one the comparison/takeaway. With two confirmed speakers, split those segments but confirm the official team roster before assigning the final plan.
+Use these as cue points, not a script to read. Every actual team member must speak. Split the first five minutes across Phuong Do, Saketh Birru, and Randall Bassig: one person handles the pitch/data, one the first plot, and one the comparison/takeaway. Choose those speaking assignments together before rehearsing.
 
 - **0:00–0:45 — Pitch:** same place, same year, different pathway; why local climate context matters. Ask the audience which city they would explore first.
 - **0:45–1:20 — Data choice:** comparable World Bank annual mean temperature grid cells, three SSPs, 2015–2100. Explain that the ensemble median is conditional and the grid is not a neighborhood forecast. Mention why the unverified global file is outside the findings.

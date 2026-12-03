@@ -80,7 +80,7 @@ Browser:
 - HTTP asset checks: homepage, stylesheet, all five visualization/helper modules, all three CSVs, source JSON and prototype archive returned 200 with usable content types. The repository API confirmed `private: false`. World Bank documentation and the D3/topojson/world-atlas CDN links returned 200.
 - External-source limitation: IQAir returned HTTP 429 to the automated report-link request. Its report URL was retained as the documented official source, but that external report’s availability was not independently confirmed by this request. The local PM2.5 CSV and visualization loaded and were tested successfully.
 
-Known limits: no recorded video, measured narration timing, audio/export-quality review, Gradescope submission, showcase attendance/delivery, full screen-reader evaluation, or cross-browser matrix. The full team roster and any unprovided staff feedback must be checked by the team. No known blocking website bug was found in the tested states. External D3/topojson/world-atlas CDN availability remains an existing runtime dependency.
+Known limits: no recorded video, measured narration timing, audio/export-quality review, Gradescope submission, showcase attendance/delivery, full screen-reader evaluation, or cross-browser matrix. The team confirmed the complete roster as Phuong Do, Saketh Birru, and Randall Bassig. Any unprovided staff feedback remains outside this audit. No known blocking website bug was found in the tested states. External D3/topojson/world-atlas CDN availability remains an existing runtime dependency.
 
 ## Demo and showcase readiness
 
@@ -90,14 +90,14 @@ The showcase outline reserves five minutes for an engaging pitch, data justifica
 
 ## Remaining team actions
 
-1. Confirm the complete opening-frame roster. Only Phuong Do and Saketh Birru were explicitly supplied.
+1. Use the confirmed opening-frame roster: Phuong Do, Saketh Birru, and Randall Bassig.
 2. Practice and record the supplied narration against the published page, then check the exported duration and clarity.
 3. Upload a Public YouTube video, add its actual watch link in `#video`, and submit the required URLs on Gradescope.
 4. Confirm the assigned showcase session; rehearse the cue-point outline with all speakers.
 
-Website ready for final demo recording: YES, subject to confirming the opening-frame roster.
+Website ready for final demo recording: YES. The opening-frame roster is confirmed.
 
-Website ready for final deliverables, excluding video integration: YES. This verdict concerns the implemented website; final video scoring, roster, course submissions, and showcase performance remain team actions.
+Website ready for final deliverables, excluding video integration: YES. This verdict concerns the implemented website; final video scoring, course submissions, and showcase performance remain team actions.
 
 ## Files changed
 

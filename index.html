@@ -6,15 +6,15 @@
     <meta name="description" content="Compare temperature projections for Shanghai, Los Angeles, and Reykjavík using World Bank CMIP6 data.">
     <title>Temperature Projections by City</title>
     <link rel="stylesheet" href="style.css?v=final1">
-    <script type="module" src="vis.js?v=copy2"></script>
-    <script type="module" src="comparison.js?v=copy2"></script>
-    <script type="module" src="cities.js?v=copy2"></script>
-    <script type="module" src="city_map.js?v=copy2"></script>
+    <script type="module" src="vis.js?v=audit1"></script>
+    <script type="module" src="comparison.js?v=audit1"></script>
+    <script type="module" src="cities.js?v=audit1"></script>
+    <script type="module" src="city_map.js?v=audit1"></script>
 </head>
 <body>
     <header>
         <h1>Temperature Projections by City</h1>
-        <p>Projected warming varies by location and emissions scenario. These charts use World Bank data to compare annual temperatures near Shanghai, Los Angeles, and Reykjavík from 2015 to 2100. City comparisons show regional differences that a global average does not describe.</p>
+        <p>Near Shanghai, the projected annual average for 2100 differs by 3.57 °C between the low- and high-emissions scenarios. These charts use World Bank data to compare annual temperatures near Shanghai, Los Angeles, and Reykjavík from 2015 to 2100. City comparisons show regional differences that a global average does not describe.</p>
     </header>
     <main>
             <section class="controls" aria-labelledby="temperature-heading">
@@ -25,7 +25,7 @@
                         Low Emissions <small>(SSP1-2.6)</small>
                     </button>
 
-                    <button class="scenario-button active" data-scenario="SSP2-4.5" aria-pressed="true" aria-controls="chart" style="--scenario-color: #e0a633; --line-style: dashed">
+                    <button class="scenario-button active" data-scenario="SSP2-4.5" aria-pressed="true" aria-controls="chart" style="--scenario-color: #9c7100; --line-style: dashed">
                         Moderate Emissions <small>(SSP2-4.5)</small>
                     </button>
 
@@ -60,7 +60,7 @@
 
         <section aria-labelledby="comparison-heading">
             <h2 id="comparison-heading">Projected temperature change by city</h2>
-            <p>Bars show <strong>change from each city and scenario’s modeled 2015–2034 average</strong>. They share a fixed scale and follow the year and scenario controls above. This reference period is not preindustrial.</p>
+            <p>Warmer locations do not necessarily have larger temperature increases. Bars show <strong>change from each city and scenario’s modeled 2015–2034 average</strong> on a shared scale. They follow the year and scenario controls; the reference period is not preindustrial.</p>
             <p id="comparison-status" role="status">Loading the linked comparison…</p>
             <div id="warming-chart"></div>
             <p id="comparison-detail" class="annotation" aria-live="polite">Hover over or focus a bar for its calculation. Select it to update the line chart.</p>

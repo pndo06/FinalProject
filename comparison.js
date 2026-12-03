@@ -1,7 +1,7 @@
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
 import { cities, scenarios, warming } from './climate.mjs';
 
-const colors = { 'SSP1-2.6': '#32966f', 'SSP2-4.5': '#e0a633', 'SSP5-8.5': '#de4321' };
+const colors = { 'SSP1-2.6': '#32966f', 'SSP2-4.5': '#9c7100', 'SSP5-8.5': '#de4321' };
 const labels = { 'SSP1-2.6': 'Low', 'SSP2-4.5': 'Moderate', 'SSP5-8.5': 'High' };
 const container = document.querySelector('#warming-chart');
 const svg = d3.select(container).append('svg').attr('role', 'group').attr('aria-label', 'Temperature change by city and scenario. Focus a bar for its value; select it to update the line chart.');

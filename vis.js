@@ -5,7 +5,7 @@ import { periodMean } from './climate.mjs';
 // Vis settings
 const colors = {
   "SSP1-2.6": "#32966f",
-  "SSP2-4.5": "#e0a633",
+  "SSP2-4.5": "#9c7100",
   "SSP5-8.5": "#de4321"
 };
 
@@ -19,6 +19,7 @@ let data = [];
 let active = new Set(Object.keys(names));
 let selectedYear = 2100;
 let selectedLocation = 'global';
+let requestedLocation = 'shanghai';
 let cityRows = [];
 function publishState() {
   document.dispatchEvent(new CustomEvent('climate-state', { detail: { year: selectedYear, location: locationNames[selectedLocation], scenarios: [...active], rows: cityRows } }));
@@ -241,12 +242,16 @@ function setLocation(location) {
 }
 
 d3.select('#temperature-location').on('change', event => {
-  setLocation(event.target.value);
+  requestedLocation = event.target.value;
+  setLocation(requestedLocation);
   if (event.target.value !== 'global') document.dispatchEvent(new CustomEvent('city-selected', { detail: { city: locationNames[event.target.value] } }));
 });
 document.addEventListener('city-selected', event => {
   const key = Object.keys(locationNames).find(key => locationNames[key] === event.detail.city);
-  if (key && key !== selectedLocation) setLocation(key);
+  if (key) {
+    requestedLocation = key;
+    if (key !== selectedLocation) setLocation(key);
+  }
 });
 
 // Reject malformed data rather than silently dropping scenario values.
@@ -293,12 +298,13 @@ try {
   }
   const shanghai = cityRows.filter(d => d.location === 'Shanghai');
   const gap = periodMean(shanghai, 'SSP5-8.5', 2081, 2100) - periodMean(shanghai, 'SSP1-2.6', 2081, 2100);
-  const changes = ['Shanghai', 'Los Angeles', 'Reykjavík'].map(city => {
-    const rows = cityRows.filter(d => d.location === city);
-    return { city, change: periodMean(rows, 'SSP5-8.5', 2081, 2100) - periodMean(rows, 'SSP5-8.5', 2015, 2034) };
-  }).sort((a, b) => a.change - b.change);
-  d3.select('#takeaway').text(`In 2081–2100, the high-emissions average near Shanghai is ${gap.toFixed(2)} °C above the low-emissions average. Under high emissions, increases from each location’s modeled 2015–2034 average range from ${changes[0].change.toFixed(2)} °C near ${changes[0].city} to ${changes[2].change.toFixed(2)} °C near ${changes[2].city}.`);
-  setLocation('shanghai');
+  const losAngeles = cityRows.filter(d => d.location === 'Los Angeles');
+  const laMean = periodMean(losAngeles, 'SSP5-8.5', 2081, 2100);
+  const shMean = periodMean(shanghai, 'SSP5-8.5', 2081, 2100);
+  const laChange = laMean - periodMean(losAngeles, 'SSP5-8.5', 2015, 2034);
+  const shChange = shMean - periodMean(shanghai, 'SSP5-8.5', 2015, 2034);
+  d3.select('#takeaway').text(`In 2081–2100, high-emissions averages are ${laMean.toFixed(2)} °C near Los Angeles and ${shMean.toFixed(2)} °C near Shanghai. The increase from each location’s modeled 2015–2034 average is larger near Shanghai (${shChange.toFixed(2)} °C) than Los Angeles (${laChange.toFixed(2)} °C). Near Shanghai, the high-emissions average is ${gap.toFixed(2)} °C above low emissions.`);
+  setLocation(requestedLocation);
 } catch {
   d3.select('#takeaway').text('City projections are unavailable. No comparison is shown.');
   d3.select('#comparison-status').attr('role', 'alert').text('City climate data could not be loaded or validated.');

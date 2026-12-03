@@ -23,7 +23,7 @@ This file is preserved byte-for-byte from the original repository. It contains 2
 
 ## City temperature projections — city_temperatures.csv
 
-Provider: World Bank Climate Change Knowledge Portal (CCKP), CMIP6 0.25-degree collection. Product: unsmoothed `timeseries-tas-annual-mean`, multi-model ensemble median, SSP1-2.6 / SSP2-4.5 / SSP5-8.5, calendar years 2015–2100. Units are **degrees Celsius**, verified from each NetCDF variable’s `units=degC` metadata; no offset or Kelvin conversion was applied. Retrieved November 18, 2026.
+Provider: World Bank Climate Change Knowledge Portal (CCKP), CMIP6 0.25-degree collection. Product: unsmoothed `timeseries-tas-annual-mean`, multi-model ensemble median, SSP1-2.6 / SSP2-4.5 / SSP5-8.5, calendar years 2015–2100. Units are **degrees Celsius**, verified from each NetCDF variable’s `units=degC` metadata; no offset or Kelvin conversion was applied. Retrieval date in the extraction manifest: November 19, 2026 (UTC).
 
 - Official collection documentation: https://worldbank.github.io/climateknowledgeportal/README.html
 - Dataset catalog: https://datacatalog.worldbank.org/infrastructure-data/search/dataset/0042297/climate-change-knowledge-portal-projected-climate-data-cmip6-0-25-degree
@@ -46,7 +46,7 @@ These are projections for a climate-grid cell near each location, not city-bound
 
 `climate.mjs` computes arithmetic means of the published, two-decimal annual median series. A warming-comparison bar is the selected annual value minus the **2015–2034 mean for the same city and scenario**. This modeled reference period is deliberately labeled; it is not historical observations or a preindustrial baseline. All bars use one fixed domain across all three cities, all scenarios, and all 86 years, including negative changes. The line chart retains absolute annual temperature and uses the same vertical domain for all sourced cities and scenario selections. The unverified global series uses its own labeled scale and is excluded from every city-derived claim.
 
-The “Two Possible Futures” annual difference subtracts the selected city's low-pathway median from its high-pathway median for the same year. It remains explicitly visible when lines are hidden, so filtering cannot silently redefine the comparison. The shaded line-chart region and its annotation use **2081–2100 means**; those annotations are labeled separately from the annual slider values. This is a comparison of scenario ensemble summaries, not a paired-model causal estimate. Scenario membership differs, and no model-spread intervals were extracted.
+The low/high annual difference subtracts the selected city's low-pathway median from its high-pathway median for the same year. It remains explicitly visible when lines are hidden, so filtering cannot silently redefine the comparison. The shaded line-chart region and its annotation use **2081–2100 means**; those annotations are labeled separately from the annual slider values. This is a comparison of scenario ensemble summaries, not a paired-model causal estimate. Scenario membership differs, and no model-spread intervals were extracted.
 
 Reproducible late-century summary, in °C:
 

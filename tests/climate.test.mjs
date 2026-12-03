@@ -15,6 +15,17 @@ test('published late-century claims match the CSV and independent arithmetic', (
   assert.equal(+(periodMean(shanghai, scenarios[2], 2081, 2100) - periodMean(shanghai, scenarios[0], 2081, 2100)).toFixed(2), 3.03);
   assert.equal(+(warming(shanghai, scenarios[2], 2100).value - warming(shanghai, scenarios[0], 2100).value).toFixed(2), 3.57);
 });
+test('late-century temperature ranking differs from warming ranking', () => {
+  const values = cities.map(city => {
+    const local = rows.filter(d => d.location === city);
+    const mean = periodMean(local, scenarios[2], 2081, 2100);
+    return { city, mean, change: mean - periodMean(local, scenarios[2], 2015, 2034) };
+  });
+  assert.equal(values.toSorted((a,b) => b.mean-a.mean)[0].city, 'Los Angeles');
+  assert.equal(values.toSorted((a,b) => b.change-a.change)[0].city, 'Shanghai');
+  assert.equal(values.find(d=>d.city==='Los Angeles').mean.toFixed(2), '23.10');
+  assert.equal(values.find(d=>d.city==='Shanghai').mean.toFixed(2), '21.72');
+});
 test('all years and scenarios use a complete, scenario-specific reference period', () => {
   for (const city of cities) {
     const local = rows.filter(d => d.location === city);

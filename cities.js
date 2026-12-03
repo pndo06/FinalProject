@@ -17,7 +17,9 @@ try {
   const svg = d3.select(container).append('svg').attr('role', 'img')
     .attr('aria-label', `2023 annual PM2.5 in micrograms per cubic meter: ${cities.map(d => `${d.city} ${d.pm25.toFixed(1)}`).join(', ')}. Highlight a city using the selector.`);
   const y = d3.scaleBand().domain(cities.map(d => d.city)).range([20, 190]).padding(0.4);
-  let selected = cities[0].city;
+  const temperatureCity = document.querySelector('#temperature-location').selectedOptions[0].textContent;
+  let selected = expectedCities.includes(temperatureCity) ? temperatureCity : cities[0].city;
+  selector.property('value', selected);
 
   function render() {
     const width = container.clientWidth || 720;

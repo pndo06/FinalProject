@@ -74,7 +74,11 @@ Browser:
 - Actual control actions verified Shanghai/Los Angeles/Reykjavík/legacy Global, slider Home/End/arrow keys, scenario toggles, hover/tap line tooltip, bar keyboard activation, preserved map keyboard selection and PM2.5 linkage.
 - Tested laptop viewports 1280×800 and 1440×900 and a 390×844 narrow screen. No document-level horizontal overflow. The grouped bar chart scrolls within its own container on narrow screens.
 - Preserved map rendered 177 country paths and three city markers. PM2.5 retained three bars and one selected city. Repeated climate selections retained one SVG per visualization.
-- Deployment and final live checks: recorded below after publication.
+- Deployment: implementation commit `14b9a1c` pushed to existing `main`; GitHub Pages reported `built` without an error. The deployed title, default Shanghai/2100 selection, three lines and nine warming bars were verified in the browser.
+- Live browser combinations: Los Angeles/2050 with the intermediate scenario hidden (two lines, six bars); Reykjavík/2100 exact values 5.07/6.15/7.90 °C and a 2.19 °C late-century annotation; bar activation to Shanghai; keyboard map activation to Los Angeles; line hover/tap changed the inspected year and showed a tooltip; refresh restored Shanghai/2100 with one SVG per view and no console errors/warnings.
+- Live laptop checks: 1280×800 and 1440×900 had no document overflow. Saved actual screenshots of the main chart and comparison. Temporary viewport overrides were reset after testing.
+- HTTP asset checks: homepage, stylesheet, all five visualization/helper modules, all three CSVs, source JSON and prototype archive returned 200 with usable content types. The repository API confirmed `private: false`. World Bank documentation and the D3/topojson/world-atlas CDN links returned 200.
+- External-source limitation: IQAir returned HTTP 429 to the automated report-link request. Its report URL was retained as the documented official source, but that external report’s availability was not independently confirmed by this request. The local PM2.5 CSV and visualization loaded and were tested successfully.
 
 Known limits: no recorded video, measured narration timing, audio/export-quality review, Gradescope submission, showcase attendance/delivery, full screen-reader evaluation, or cross-browser matrix. The full team roster and any unprovided staff feedback must be checked by the team. No known blocking website bug was found in the tested states. External D3/topojson/world-atlas CDN availability remains an existing runtime dependency.
 
@@ -94,3 +98,21 @@ The showcase outline reserves five minutes for an engaging pitch, data justifica
 Website ready for final demo recording: YES, subject to confirming the opening-frame roster.
 
 Website ready for final deliverables, excluding video integration: YES. This verdict concerns the implemented website; final video scoring, roster, course submissions, and showcase performance remain team actions.
+
+## Files changed
+
+- `index.html`: connected article, chart comparison area, annotations/readout, source limitations, real-video integration location, preserved collapsible air-quality and prototype sections.
+- `vis.js`: shared city scale, state coordination, calculated same-place/year comparison and late-century findings, clear global warning.
+- `comparison.js` (new): linked D3 warming-change bars and exact-value mouse/keyboard interaction.
+- `climate.mjs` (new): shared, validated averaging/subtraction calculations.
+- `cities.js`: bidirectional city selection events, preserving the original PM2.5 chart.
+- `city_map.js`: preserve teammate map; add keyboard/click coordination and reject blank pollutant values.
+- `style.css`: modest article spacing, readable chart labels, comparison and readout styling, contained narrow-screen scrolling.
+- `SOURCES.md`: exact derived calculations and reference periods.
+- `PROTOTYPE.md` (new): archived prior write-up, also retained on the webpage.
+- `tests/check_data.py`: adapt prototype/selector checks to the final reading order.
+- `tests/climate.test.mjs` (new): independently verify arithmetic and invalid inputs.
+- `DEMO_GUIDE.md` (new): approximately 110-second narration/actions, actual supplied names, upload integration and unscripted showcase plan.
+- `FINAL_AUDIT.md` (new): initial/final criterion assessment, verification evidence, limitations, remaining team actions.
+
+All existing CSV data, extraction metadata, and extraction code were preserved.

@@ -41,7 +41,14 @@ try {
     const city = cities.find(d => d.city === selected);
     d3.select('#city-detail').text(`${city.city}: ${city.pm25.toFixed(1)} µg/m³ (${city.year})`);
   }
-  selector.property('disabled', false).on('change', event => { selected = event.target.value; render(); });
+  selector.property('disabled', false).on('change', event => {
+    selected = event.target.value; render();
+    document.dispatchEvent(new CustomEvent('city-selected', { detail: { city: selected } }));
+  });
+  document.addEventListener('city-selected', event => {
+    if (!expectedCities.includes(event.detail.city)) return;
+    selected = event.detail.city; selector.property('value', selected); render();
+  });
   d3.select('#city-status').text('All three cities remain visible. Select a city to highlight its reported annual average.');
   render();
   new ResizeObserver(render).observe(container);

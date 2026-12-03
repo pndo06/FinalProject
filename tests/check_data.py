@@ -41,10 +41,12 @@ html = (root / 'index.html').read_text()
 parser = LocationOptions()
 parser.feed(html)
 assert [option['value'] for option in parser.options] == ['global', 'shanghai', 'los-angeles', 'reykjavik']
-assert 'selected' in parser.options[0] and 'disabled' not in parser.options[0]
+assert 'disabled' not in parser.options[0]
+assert 'selected' in parser.options[1]
 assert all('disabled' in option for option in parser.options[1:])
+archive = (root / 'PROTOTYPE.md').read_text()
 for heading in ['progress-heading', 'challenges-heading']:
-    paragraph = re.search(r'id="' + heading + r'"[^>]*>.*?</h3>\s*<p>(.*?)</p>', html, re.S).group(1)
+    paragraph = re.search(r'id="' + heading + r'"[^>]*>.*?</h3>\s*<p>(.*?)</p>', archive, re.S).group(1)
     assert len(re.findall(r'[.!?](?:\s|$)', paragraph)) >= 4
 print('PASS: honest location options and both four-sentence prototype answers.')
 

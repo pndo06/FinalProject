@@ -1,5 +1,7 @@
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
 
+import { periodMean } from './climate.mjs';
+
 // Vis settings
 const colors = {
   "SSP1-2.6": "#32966f",
@@ -17,6 +19,11 @@ let data = [];
 let active = new Set(Object.keys(names));
 let selectedYear = 2100;
 let selectedLocation = 'global';
+let cityRows = [];
+function publishState() {
+  document.dispatchEvent(new CustomEvent('climate-state', { detail: { year: selectedYear, location: locationNames[selectedLocation], scenarios: [...active], rows: cityRows } }));
+}
+document.addEventListener('climate-state-request', publishState);
 const locationNames = { global: 'Global Average', shanghai: 'Shanghai', 'los-angeles': 'Los Angeles', reykjavik: 'Reykjavík' };
 const dataByLocation = {};
 
@@ -69,7 +76,9 @@ const line = d3.line()
   .x(d => x(d.year))
   .y(d => y(d.temperature_c));
 
-const lines = chart.append("g");
+const lateWindow = chart.append('rect').attr('class', 'late-window').attr('fill', '#185b8a').attr('opacity', 0.05);
+const lateLabel = chart.append('text').attr('class', 'window-label').attr('text-anchor', 'end').attr('y', 0).text('2081–2100 mean');
+const lines = chart.append("g").attr('class', 'temperature-lines');
 
 const hoverLine = chart.append("line")
   .attr("stroke", "#333")
@@ -122,6 +131,8 @@ function updateChart() {
         .sort((a, b) => a.year - b.year))
     );
 
+  lateWindow.attr('x', x(2081)).attr('width', x(2100) - x(2081)).attr('height', height);
+  lateLabel.attr('x', width).attr('y', -9);
   inspectYear(selectedYear);
 }
 
@@ -145,6 +156,19 @@ function inspectYear(year, showTooltip = false) {
   infoText.selectAll('tspan').data([`${locationNames[selectedLocation]} · ${year}`, ...points.map(d => `${names[d.scenario]}: ${d.temperature_c.toFixed(2)} °C`)])
     .join('tspan').attr('x', 12).attr('dy', (d, i) => i === 0 ? 0 : 20).text(d => d);
   infoBox.select('rect').attr('height', 35 + points.length * 20);
+  d3.select('#futures-location').text(locationNames[selectedLocation]);
+  const low = data.find(d => d.year === year && d.scenario === 'SSP1-2.6');
+  const high = data.find(d => d.year === year && d.scenario === 'SSP5-8.5');
+  if (selectedLocation !== 'global' && low && high) {
+    const difference = high.temperature_c - low.temperature_c;
+    d3.select('#future-summary').text(`${year}: low ${low.temperature_c.toFixed(2)} °C → high ${high.temperature_c.toFixed(2)} °C. The high pathway is ${Math.abs(difference).toFixed(2)} °C ${difference >= 0 ? 'warmer' : 'cooler'} in this annual projection.`);
+    const gap = periodMean(data, 'SSP5-8.5', 2081, 2100) - periodMean(data, 'SSP1-2.6', 2081, 2100);
+    d3.select('#line-annotation').text(`Shaded window: average temperature in 2081–2100 is ${gap.toFixed(2)} °C higher under high than low emissions near ${locationNames[selectedLocation]}. The full-data comparison remains independent of hidden lines.`);
+  } else {
+    d3.select('#future-summary').text('Select a sourced city to compare two possible futures. The legacy global series is excluded because its provenance is unverified.');
+    d3.select('#line-annotation').text('Legacy global data: source and temperature baseline unverified. The shaded region marks 2081–2100; no scientific takeaway is calculated from this series.');
+  }
+  publishState();
 }
 
 overlay.on('pointermove pointerdown', event => {
@@ -176,7 +200,7 @@ d3.selectAll(".scenario-button").on("click", function() {
 function resizeChart() {
   if (!data.length) return;
   const outerWidth = document.querySelector('#chart').clientWidth || 1050;
-  const outerHeight = outerWidth < 600 ? 340 : 560;
+  const outerHeight = outerWidth < 600 ? 340 : 420;
   width = Math.max(180, outerWidth - margin.left - margin.right);
   height = outerHeight - margin.top - margin.bottom;
   svg.attr('viewBox', `0 0 ${width + margin.left + margin.right} ${outerHeight}`);
@@ -192,10 +216,11 @@ function resizeChart() {
 function setLocation(location) {
   if (!dataByLocation[location]) return;
   selectedLocation = location;
+  d3.select('#temperature-location').property('value', location);
   data = dataByLocation[location];
   const years = d3.extent(data, d => d.year);
   x.domain(years);
-  const [minTemp, maxTemp] = d3.extent(data, d => d.temperature_c);
+  const [minTemp, maxTemp] = d3.extent(location === 'global' ? data : cityRows, d => d.temperature_c);
   const padding = Math.max((maxTemp - minTemp) * 0.12, 0.1);
   y.domain([minTemp - padding, maxTemp + padding]).nice();
   selectedYear = Math.max(years[0], Math.min(years[1], selectedYear));
@@ -207,7 +232,7 @@ function setLocation(location) {
   svg.attr('aria-label', `${locationNames[location]} annual temperature projections. Use the scenario buttons and year slider for detailed values.`);
   const source = d3.select('#temperature-source');
   if (location === 'global') {
-    source.text('Global Average · original project dataset.');
+    source.text('Legacy Global Average · original dataset with unverified provider, model, and baseline. Excluded from scientific takeaways and city comparisons.');
   } else {
     source.text(`World Bank CCKP · annual mean temperature · multi-model median · 0.25° grid near ${locationNames[location]} (${data[0].grid_latitude}°, ${data[0].grid_longitude}°), not a neighborhood forecast. `);
     source.append('a').attr('href', 'https://worldbank.github.io/climateknowledgeportal/README.html').text('Source');
@@ -215,7 +240,14 @@ function setLocation(location) {
   resizeChart();
 }
 
-d3.select('#temperature-location').on('change', event => setLocation(event.target.value));
+d3.select('#temperature-location').on('change', event => {
+  setLocation(event.target.value);
+  if (event.target.value !== 'global') document.dispatchEvent(new CustomEvent('city-selected', { detail: { city: locationNames[event.target.value] } }));
+});
+document.addEventListener('city-selected', event => {
+  const key = Object.keys(locationNames).find(key => locationNames[key] === event.detail.city);
+  if (key && key !== selectedLocation) setLocation(key);
+});
 
 // Reject malformed data rather than silently dropping scenario values.
 try {
@@ -254,11 +286,22 @@ try {
       new Set(cityData.map(d => `${d.location}:${d.scenario}:${d.year}`)).size !== 774) {
     throw new Error('Incomplete city projections');
   }
+  cityRows = cityData;
   for (const [key, name] of Object.entries(locationNames).slice(1)) {
     dataByLocation[key] = cityData.filter(d => d.location === name);
     d3.select(`#temperature-location option[value="${key}"]`).property('disabled', false).text(name);
   }
+  const shanghai = cityRows.filter(d => d.location === 'Shanghai');
+  const gap = periodMean(shanghai, 'SSP5-8.5', 2081, 2100) - periodMean(shanghai, 'SSP1-2.6', 2081, 2100);
+  const changes = ['Shanghai', 'Los Angeles', 'Reykjavík'].map(city => {
+    const rows = cityRows.filter(d => d.location === city);
+    return { city, change: periodMean(rows, 'SSP5-8.5', 2081, 2100) - periodMean(rows, 'SSP5-8.5', 2015, 2034) };
+  }).sort((a, b) => a.change - b.change);
+  d3.select('#takeaway').text(`Near Shanghai, the high-emissions pathway averages ${gap.toFixed(2)} °C warmer than the low pathway in 2081–2100. Across our three grid cells, high-pathway late-century temperature increases relative to each cell’s modeled 2015–2034 mean range from ${changes[0].change.toFixed(2)} °C near ${changes[0].city} to ${changes[2].change.toFixed(2)} °C near ${changes[2].city}. Different starting climates, substantial change in all three places.`);
+  setLocation('shanghai');
 } catch {
+  d3.select('#takeaway').text('The sourced city projections are unavailable; no substitute temperature comparison is shown.');
+  d3.select('#comparison-status').attr('role', 'alert').text('City climate data could not be loaded or validated.');
   for (const [key, name] of Object.entries(locationNames).slice(1)) {
     d3.select(`#temperature-location option[value="${key}"]`).property('disabled', true).text(`${name} — temperature data unavailable`);
   }

@@ -8,7 +8,7 @@ let selectedCity = 'Shanghai';
 
 const svg = d3.select(container)
   .append('svg')
-  .attr('role', 'img')
+  .attr('role', 'group')
   .attr('aria-label', 'Interactive map showing annual PM2.5 levels in Shanghai, Los Angeles, and Reykjavík');
 
 const mapGroup = svg.append('g');
@@ -20,7 +20,7 @@ async function drawMap() {
     const cities = await d3.csv('city_pm25.csv', row => ({
       city: row.city,
       year: +row.year,
-      pm25: +row.pm25_ug_m3
+      pm25: row.pm25_ug_m3?.trim() ? +row.pm25_ug_m3 : NaN
     }));
 
     if (
@@ -81,12 +81,19 @@ async function drawMap() {
         .attr('class', 'city-marker')
         .attr('cx', d => projection(d.coordinates)[0])
         .attr('cy', d => projection(d.coordinates)[1])
-        .attr('r', 7)
-        .on('mouseover', (event, d) => {
+        .attr('r', 9)
+        .attr('tabindex', 0).attr('role', 'button')
+        .attr('aria-label', d => `Select ${d.city}; 2023 PM2.5 ${d.pm25.toFixed(1)} micrograms per cubic meter`)
+        .on('click keydown', (event, d) => {
+          if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
+          event.preventDefault();
+          document.dispatchEvent(new CustomEvent('city-selected', { detail: { city: d.city } }));
+        })
+        .on('mouseover focus', (event, d) => {
             d3.select('#map-city-info')
             .text(`${d.city}: ${d.pm25.toFixed(1)} µg/m³ annual PM2.5 in 2023.`);
         })
-        .on('mouseout', () => {
+        .on('mouseout blur', () => {
             d3.select('#map-city-info')
             .text('Hover over a city to see its 2023 PM2.5 level.');
         });
@@ -127,6 +134,7 @@ async function drawMap() {
       selectCity(event.detail.city);
     });
 
+    selectedCity = document.querySelector('#city-select').value;
     render();
 
     // Resize map

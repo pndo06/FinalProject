@@ -3,26 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore two possible climate futures for Shanghai, Los Angeles, and Reykjavík using World Bank CMIP6 projections.">
-    <title>Two Possible Futures · Three Cities, 2100</title>
+    <meta name="description" content="Compare temperature projections for Shanghai, Los Angeles, and Reykjavík using World Bank CMIP6 data.">
+    <title>Temperature Projections · Three Cities</title>
     <link rel="stylesheet" href="style.css?v=final1">
-    <script type="module" src="vis.js?v=final1"></script>
+    <script type="module" src="vis.js?v=plain1"></script>
     <script type="module" src="comparison.js?v=final1"></script>
     <script type="module" src="cities.js?v=final1"></script>
     <script type="module" src="city_map.js?v=final1"></script>
 </head>
 <body>
     <header>
-        <p class="kicker">DSC 106 · An explorable climate explanation</p>
-        <h1>Two Possible Futures</h1>
-        <p class="subtitle">Three cities. The same year. How different could their futures be?</p>
-        <p>Future temperatures depend partly on global greenhouse-gas emissions. <strong>And</strong> a warmer annual average changes the background climate in which people live. <strong>But</strong> a single global number cannot describe every place: a colder city need not experience the same temperature change as a warmer one.</p>
-        <p>Explore nearby climate-grid cells for Shanghai, Los Angeles, and Reykjavík. These are annual averages, not summer highs or forecasts for your street.</p>
+        <h1>Temperature Projections</h1>
+        <p>How do temperature projections differ by city and emissions scenario? Compare annual averages near Shanghai, Los Angeles, and Reykjavík from 2015 to 2100 using World Bank climate data.</p>
     </header>
     <main>
             <section class="controls" aria-labelledby="temperature-heading">
                 <h2 id="temperature-heading">Shanghai: three emissions scenarios</h2>
-                <p><strong>Therefore, explore two possible futures.</strong> Pick a place, compare pathways, and move through time. Lines encode annual mean temperature; solid, dashed, and dotted strokes distinguish the scenarios. The city charts share one temperature scale, even when you hide a scenario.</p>
+                <p>Select a city, scenario, and year. The city charts use the same temperature scale.</p>
                 <div class="scenario-buttons">
                     <button class="scenario-button active" data-scenario="SSP1-2.6" aria-pressed="true" aria-controls="chart" style="--scenario-color: #32966f; --line-style: solid">
                         Low Emissions <small>(SSP1-2.6)</small>
@@ -55,29 +52,29 @@
                     <ul id="year-values" aria-live="polite" aria-atomic="true"></ul>
                 </div>
                 <aside class="futures" aria-labelledby="futures-heading">
-                    <h3 id="futures-heading">Two possible futures · <span id="futures-location">Shanghai</span></h3>
-                    <p id="future-summary" aria-live="polite">Loading the same-place, same-year comparison…</p>
-                    <p class="source-note">A scenario difference, not warming above preindustrial conditions. Both pathways remain visible here even if you hide a line. These are conditional ensemble medians, not a guaranteed outcome or the effect of one person’s choices.</p>
+                    <h3 id="futures-heading">Low and high emissions · <span id="futures-location">Shanghai</span></h3>
+                    <p id="future-summary" aria-live="polite">Loading comparison…</p>
+                    <p class="source-note">This compares scenario medians, not warming above preindustrial levels. It includes both scenarios even when a line is hidden. Projections are not guaranteed outcomes.</p>
                 </aside>
             </section>
 
         <section aria-labelledby="comparison-heading">
-            <h2 id="comparison-heading">But warmer places and bigger changes are different questions</h2>
+            <h2 id="comparison-heading">Projected temperature change by city</h2>
             <p>The line chart shows how warm a place is. These bars instead compare <strong>change from each city and scenario’s modeled 2015–2034 mean</strong>, using the same scale. They follow the year slider and scenario buttons above. This future-period reference is not a preindustrial baseline.</p>
             <p id="comparison-status" role="status">Loading the linked comparison…</p>
             <div id="warming-chart"></div>
             <p id="comparison-detail" class="annotation" aria-live="polite">Hover or focus a bar for the calculation. Select a bar to explore its city above.</p>
         </section>
         <section aria-labelledby="conclusion-heading">
-            <h2 id="conclusion-heading">The pathway matters—even in the same place</h2>
+            <h2 id="conclusion-heading">Late-century comparison</h2>
             <p id="takeaway">Calculating the late-century comparison…</p>
-            <p>The lines make the separation over time visible; the shared-scale bars distinguish starting climate from change. A city’s cooler starting point is not protection from warming. These three grid cells illustrate regional differences, not a ranking of all cities.</p>
+            <p>The lines show temperature over time; the bars compare temperature change. These results cover three nearby grid cells, not all cities.</p>
         </section>
         <details id="air-quality-context">
-            <summary>Explore the earlier air-quality comparison and city map</summary>
+            <summary>Air quality and city map</summary>
             <section class="city-section">
-                <h2>Different question: the air people breathe</h2>
-                <p>Our earlier prototype compared local air quality. These 2023 measurements describe particle pollution, not greenhouse-gas emissions or projected warming. Keep that distinction when comparing cities.</p>
+                <h2>Annual PM2.5 in 2023</h2>
+                <p>PM2.5 measures particle pollution. These 2023 measurements do not represent greenhouse-gas emissions or temperature projections.</p>
 
                 <label for="city-select">Highlight a city:</label>
                 <select id="city-select" disabled>

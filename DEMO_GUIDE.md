@@ -1,11 +1,11 @@
-# Two Possible Futures — recording and submission guide
+# Temperature Projections — recording and submission guide
 
 Live article: https://pndo06.github.io/FinalProject/
 Public source: https://github.com/pndo06/FinalProject
 
 ## Before recording
 
-Opening frame: **Two Possible Futures**; **Phuong Do · Saketh Birru · Randall Bassig** (complete roster confirmed by the team); **https://pndo06.github.io/FinalProject/**.
+Opening frame: **Temperature Projections**; **Phuong Do · Saketh Birru · Randall Bassig** (complete roster confirmed by the team); **https://pndo06.github.io/FinalProject/**.
 
 Use the published website at 1440 × 900 or 1280 × 800, browser zoom 100%. Refresh to start with Shanghai, 2100, and all three scenarios. Close the air-quality and data details. Keep the browser text sharp and narration clear. The timed outline below targets **110 seconds**, approximately 250 spoken words at a comfortable pace with short pauses. Time a practice read; the actual exported video must remain below 120 seconds. The timestamps are an editing plan, not a measured recording.
 
@@ -15,13 +15,13 @@ Official instructions: https://dsc106.com/projects/final_project/ and https://ds
 
 | Time | What to say | What to show and do |
 |---|---|---|
-| 0:00–0:09 | “How different could the same city feel under two climate futures? We’re exploring that question in Two Possible Futures.” | Initial title frame with the title, all confirmed team names, and URL. Transition to the published page’s opening question. |
+| 0:00–0:09 | “How do temperature projections differ by city and emissions scenario? Our project compares Shanghai, Los Angeles, and Reykjavík.” | Initial title frame with the title, all confirmed team names, and URL. Transition to the published page’s opening question. |
 | 0:09–0:24 | “For people trying to understand climate change locally, a global average leaves out regional differences. Our interactive article lets you hold the place and year constant and compare emissions pathways, instead of relying on one static headline.” | Briefly show the opening context, then scroll so the line chart and scenario controls fill the screen. Leave Shanghai selected. |
 | 0:24–0:40 | “The lines show annual average temperature near Shanghai. Position shows year and temperature; color and line style distinguish low, intermediate, and high emissions. We use World Bank climate-grid projections, not neighborhood forecasts.” | Point once to each axis and the solid/dashed/dotted legend buttons. Hover or tap near the middle of the plot to show exact values. |
 | 0:40–0:57 | “Move through time and the pathways separate. Hiding the intermediate line helps isolate the contrast without changing the scale. The year slider updates the exact values and the linked city comparison, so the same question stays connected across views.” | Hide Moderate, use the slider’s Home key and then End to move from 2015 to 2100. Restore Moderate. Avoid moving across the plot afterward, because hovering changes the inspected year. |
 | 0:57–1:17 | “But hotter places and bigger temperature changes are different questions. These bars compare change from each city and scenario’s modeled twenty-fifteen to twenty-thirty-four average. The scale is shared, and selecting Reykjavík updates the line chart. A colder starting climate still experiences warming.” | Scroll to the grouped bars at 2100. Focus or hover the Reykjavík high bar to show its calculation, then click it or press Enter. Briefly scroll up to confirm the location changed, then select Shanghai again. |
-| 1:17–1:36 | “Our Two Possible Futures readout holds Shanghai and twenty-one hundred constant: eighteen point six six degrees under low emissions, versus twenty-two point two three under high emissions. That’s a three point five seven degree difference between these scenario medians, not warming above preindustrial levels.” | Set Shanghai and slider End/2100; scroll to the readout. Keep both low and high scenarios active. Highlight the two temperatures and calculated difference with the pointer, without selecting text. |
-| 1:36–1:50 | “Averaging the final twenty years gives a three point zero three degree gap near Shanghai. The lines reveal divergence, while the bars separate starting climate from change. Different places, substantial warming, and a pathway that matters.” | Show the shaded 2081–2100 annotation, then finish on the conclusion. End by 1:50 to leave a ten-second safety buffer. |
+| 1:17–1:36 | “Our Temperature Projections readout holds Shanghai and twenty-one hundred constant: eighteen point six six degrees under low emissions, versus twenty-two point two three under high emissions. That’s a three point five seven degree difference between these scenario medians, not warming above preindustrial levels.” | Set Shanghai and slider End/2100; scroll to the readout. Keep both low and high scenarios active. Highlight the two temperatures and calculated difference with the pointer, without selecting text. |
+| 1:36–1:50 | “Averaging the final twenty years gives a three point zero three degree gap near Shanghai. The lines reveal divergence, while the bars separate starting climate from change. All three locations warm under the high-emissions scenario.” | Show the shaded 2081–2100 annotation, then finish on the conclusion. End by 1:50 to leave a ten-second safety buffer. |
 
 The low/high numbers are **annual 2100 values**; the 3.03 °C conclusion uses **2081–2100 averages**. Do not interchange them. The bars use a **modeled, scenario-specific 2015–2034 reference**, not preindustrial warming. The original global series is retained but unverified and should not be the basis of the narrated scientific claims. PM2.5 is a separate particle-pollution measurement; it does not determine a city's SSP temperature projection.
 

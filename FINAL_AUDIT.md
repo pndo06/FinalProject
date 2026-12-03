@@ -25,7 +25,7 @@ This baseline assessment came from the existing code, data, history, and public 
 | Video URL/length (1) | No recorded/uploaded video | Team action required |
 | Video explanation (2) | No recorded video | Prepare insight-focused narration/actions |
 | Video takeaway (2) | No recorded video | Prepare a numeric, visually explained ending |
-| Creativity (+1) | Geographic exploration existed but no focused creative comparison | Same-place, same-year “Two Possible Futures” |
+| Creativity (+1) | Geographic exploration existed but no focused creative comparison | Same-place, same-year low/high scenario comparison |
 
 ## Final audit
 
@@ -34,8 +34,8 @@ Estimated points are an assessment of the implemented design, subject to instruc
 | Rubric Criterion | Maximum Points | Estimated Points | Status | Evidence | Remaining Action |
 |---|---:|---:|---|---|---|
 | Public webpage, repository, linked video | 1 | 0 pending video | Partially verified; integration ready | Public repository, existing Pages URL, top-level D3 source, actual `#video` section | Add and test the real public YouTube link |
-| Opening hook | 1 | 1 | Implemented | “Three cities. The same year. How different could their futures be?” | None for website |
-| Storytelling | 3 | 3 candidate | Excellent candidate; subjective | AND context → BUT geography/absolute vs change → THEREFORE exploration → numerical conclusion; personal city choice and same-place surprise | Practice an unfamiliar-reader walkthrough |
+| Opening hook | 1 | 1 | Implemented | “How do temperature projections differ by city and emissions scenario?” | None for website |
+| Storytelling | 3 | 3 candidate | Excellent candidate; subjective | Climate context → city differences and absolute temperature versus change → exploration → numerical conclusion; personal city choice and same-place surprise | Practice an unfamiliar-reader walkthrough |
 | Visual encodings | 3 | 3 candidate | Excellent candidate; subjective | Chronological lines, redundant scenario strokes/colors, fixed city temperature scale; grouped bars use length/position, shared zero/domain, explicit units/reference and direct scenario labels | None identified in tested laptop layouts |
 | Interaction | 3 | 3 candidate | Excellent candidate; tested states | City/scenario/year linked across both climate views; hover/tap, keyboard slider, focusable bars/map; exact same-place differences and independent failure handling | Other browsers/accessibility devices not exhaustively tested |
 | Annotations | 1 | 1 | Implemented and calculation checked | Shaded 2081–2100 window; city-specific computed gap; full annual subtraction on bar hover/focus | None |
@@ -44,7 +44,7 @@ Estimated points are an assessment of the implemented design, subject to instruc
 | Video URL and length | 1 | 0 pending | Not completed | No fake URL/embed; integration instructions in DEMO_GUIDE.md | Record, upload Public, confirm ≤120 seconds |
 | Video explanation | 2 | 0 pending | Script prepared, video absent | Timed narration demonstrates encodings, linked controls, geographic contrast and design challenge | Record the actual website walkthrough |
 | Video takeaway | 2 | 0 pending | Script prepared, video absent | Closing distinguishes annual 3.57 °C gap from late-century 3.03 °C gap and explains visual effectiveness | Deliver the closing in the final video |
-| Creativity/originality bonus | +1 | 0–1 discretionary | Candidate, not awarded | “Two Possible Futures” holds place/year constant and quantifies conditional low/high contrast; it strengthens the same-place narrative | Instructor decides originality and presentation quality |
+| Creativity/originality bonus | +1 | 0–1 discretionary | Candidate, not awarded | low/high scenario comparison holds place/year constant and quantifies conditional low/high contrast; it strengthens the same-place narrative | Instructor decides originality and presentation quality |
 
 Website-only design target: **14/14** applicable website points if the evaluator agrees with the Excellent assessments. Completed assignment score is **not 20/20**: six points depend on the actual video and its integration. Site readiness and score completeness are different.
 

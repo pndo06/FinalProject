@@ -163,9 +163,9 @@ function inspectYear(year, showTooltip = false) {
     const difference = high.temperature_c - low.temperature_c;
     d3.select('#future-summary').text(`${year}: low ${low.temperature_c.toFixed(2)} °C → high ${high.temperature_c.toFixed(2)} °C. The high pathway is ${Math.abs(difference).toFixed(2)} °C ${difference >= 0 ? 'warmer' : 'cooler'} in this annual projection.`);
     const gap = periodMean(data, 'SSP5-8.5', 2081, 2100) - periodMean(data, 'SSP1-2.6', 2081, 2100);
-    d3.select('#line-annotation').text(`Shaded window: average temperature in 2081–2100 is ${gap.toFixed(2)} °C higher under high than low emissions near ${locationNames[selectedLocation]}. The full-data comparison remains independent of hidden lines.`);
+    d3.select('#line-annotation').text(`Shaded window: average temperature in 2081–2100 is ${gap.toFixed(2)} °C higher under high than low emissions near ${locationNames[selectedLocation]}. This calculation includes both scenarios even when a line is hidden.`);
   } else {
-    d3.select('#future-summary').text('Select a sourced city to compare two possible futures. The legacy global series is excluded because its provenance is unverified.');
+    d3.select('#future-summary').text('Select a city to compare low and high emissions. The legacy global series is excluded because its provenance is unverified.');
     d3.select('#line-annotation').text('Legacy global data: source and temperature baseline unverified. The shaded region marks 2081–2100; no scientific takeaway is calculated from this series.');
   }
   publishState();
@@ -297,7 +297,7 @@ try {
     const rows = cityRows.filter(d => d.location === city);
     return { city, change: periodMean(rows, 'SSP5-8.5', 2081, 2100) - periodMean(rows, 'SSP5-8.5', 2015, 2034) };
   }).sort((a, b) => a.change - b.change);
-  d3.select('#takeaway').text(`Near Shanghai, the high-emissions pathway averages ${gap.toFixed(2)} °C warmer than the low pathway in 2081–2100. Across our three grid cells, high-pathway late-century temperature increases relative to each cell’s modeled 2015–2034 mean range from ${changes[0].change.toFixed(2)} °C near ${changes[0].city} to ${changes[2].change.toFixed(2)} °C near ${changes[2].city}. Different starting climates, substantial change in all three places.`);
+  d3.select('#takeaway').text(`Near Shanghai, the high-emissions pathway averages ${gap.toFixed(2)} °C warmer than the low pathway in 2081–2100. Across our three grid cells, high-pathway late-century temperature increases relative to each cell’s modeled 2015–2034 mean range from ${changes[0].change.toFixed(2)} °C near ${changes[0].city} to ${changes[2].change.toFixed(2)} °C near ${changes[2].city}.`);
   setLocation('shanghai');
 } catch {
   d3.select('#takeaway').text('The sourced city projections are unavailable; no substitute temperature comparison is shown.');

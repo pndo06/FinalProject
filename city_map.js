@@ -9,7 +9,7 @@ let selectedCity = 'Shanghai';
 const svg = d3.select(container)
   .append('svg')
   .attr('role', 'group')
-  .attr('aria-label', 'Interactive map showing annual PM2.5 levels in Shanghai, Los Angeles, and Reykjavík');
+  .attr('aria-label', 'City locations and 2023 annual PM2.5');
 
 const mapGroup = svg.append('g');
 const cityGroup = svg.append('g');
@@ -95,7 +95,7 @@ async function drawMap() {
         })
         .on('mouseout blur', () => {
             d3.select('#map-city-info')
-            .text('Hover over a city to see its 2023 PM2.5 level.');
+            .text('Hover over or focus a city for PM2.5. Click or press Enter to select it.');
         });
 
       // Show city name and PM2.5 value when hover over

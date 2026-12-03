@@ -4,7 +4,7 @@ import { cities, scenarios, warming } from './climate.mjs';
 const colors = { 'SSP1-2.6': '#32966f', 'SSP2-4.5': '#e0a633', 'SSP5-8.5': '#de4321' };
 const labels = { 'SSP1-2.6': 'Low', 'SSP2-4.5': 'Moderate', 'SSP5-8.5': 'High' };
 const container = document.querySelector('#warming-chart');
-const svg = d3.select(container).append('svg').attr('role', 'group').attr('aria-label', 'Linked city warming comparison. Focus a bar for its exact change; activate it to select that city.');
+const svg = d3.select(container).append('svg').attr('role', 'group').attr('aria-label', 'Temperature change by city and scenario. Focus a bar for its value; select it to update the line chart.');
 let state;
 let scaleRows, scaleDomain;
 function render() {
@@ -51,8 +51,8 @@ function render() {
   svg.selectAll('text.bar-value').data(records, d => `${d.city}:${d.scenario}`).join('text').attr('class', 'bar-value')
     .attr('pointer-events', 'none').attr('x', d => x(Math.max(0, d.change)) + 6).attr('y', d => y(d.city) + group(d.scenario) + group.bandwidth() / 2).attr('dy', '.35em')
     .text(d => `${labels[d.scenario]} ${d.change >= 0 ? '+' : ''}${d.change.toFixed(2)}`);
-  d3.select('#comparison-status').text(records.length ? `${state.year} · ${state.scenarios.length} pathways · same reference period and fixed scale for every city. Select a bar to change the line chart’s location.` : 'Select at least one emissions scenario above to display the comparison.');
-  d3.select('#comparison-detail').text('Hover or focus a bar for its calculation. The outlined group is the selected temperature location.');
+  d3.select('#comparison-status').text(records.length ? `${state.year} · ${state.scenarios.length} scenarios. Select a bar to update the line chart.` : 'Select at least one emissions scenario.');
+  d3.select('#comparison-detail').text('Hover over or focus a bar for its calculation. Outlines mark the selected city.');
 }
 document.addEventListener('climate-state', event => { state = event.detail; render(); });
 document.dispatchEvent(new CustomEvent('climate-state-request'));

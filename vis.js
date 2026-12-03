@@ -36,7 +36,7 @@ const svg = d3.select("#chart")
   .append("svg")
   .attr("viewBox", `0 0 1050 600`)
   .attr("role", "img")
-  .attr("aria-label", "Annual temperature values for three emissions scenarios. Use the scenario buttons and year slider for detailed values.");
+  .attr("aria-label", "Annual temperature by emissions scenario. Use the controls for exact values.");
 
 const chart = svg.append("g")
   .attr("transform", `translate(${margin.left},${margin.top})`);
@@ -161,12 +161,12 @@ function inspectYear(year, showTooltip = false) {
   const high = data.find(d => d.year === year && d.scenario === 'SSP5-8.5');
   if (selectedLocation !== 'global' && low && high) {
     const difference = high.temperature_c - low.temperature_c;
-    d3.select('#future-summary').text(`${year}: low ${low.temperature_c.toFixed(2)} °C → high ${high.temperature_c.toFixed(2)} °C. The high pathway is ${Math.abs(difference).toFixed(2)} °C ${difference >= 0 ? 'warmer' : 'cooler'} in this annual projection.`);
+    d3.select('#future-summary').text(`${year}: low emissions ${low.temperature_c.toFixed(2)} °C; high emissions ${high.temperature_c.toFixed(2)} °C. Difference: ${Math.abs(difference).toFixed(2)} °C ${difference >= 0 ? 'warmer' : 'cooler'} under high emissions.`);
     const gap = periodMean(data, 'SSP5-8.5', 2081, 2100) - periodMean(data, 'SSP1-2.6', 2081, 2100);
-    d3.select('#line-annotation').text(`Shaded window: average temperature in 2081–2100 is ${gap.toFixed(2)} °C higher under high than low emissions near ${locationNames[selectedLocation]}. This calculation includes both scenarios even when a line is hidden.`);
+    d3.select('#line-annotation').text(`Shaded period (2081–2100): the high-emissions average is ${gap.toFixed(2)} °C above the low-emissions average near ${locationNames[selectedLocation]}.`);
   } else {
-    d3.select('#future-summary').text('Select a city to compare low and high emissions. The legacy global series is excluded because its provenance is unverified.');
-    d3.select('#line-annotation').text('Legacy global data: source and temperature baseline unverified. The shaded region marks 2081–2100; no scientific takeaway is calculated from this series.');
+    d3.select('#future-summary').text('Select a city for this comparison. The global data source is unverified.');
+    d3.select('#line-annotation').text('The shaded period is 2081–2100. Global data are excluded from findings because their source and baseline are unverified.');
   }
   publishState();
 }
@@ -229,12 +229,12 @@ function setLocation(location) {
   d3.select('#chart-status').attr('role', 'status');
   d3.select('#temperature-heading').text(`${locationNames[location]}: three emissions scenarios`);
   chart.select('.y-label').text('Temperature (°C)');
-  svg.attr('aria-label', `${locationNames[location]} annual temperature projections. Use the scenario buttons and year slider for detailed values.`);
+  svg.attr('aria-label', `${locationNames[location]} annual temperature projections in degrees Celsius. Use the controls for exact values.`);
   const source = d3.select('#temperature-source');
   if (location === 'global') {
-    source.text('Legacy Global Average · original dataset with unverified provider, model, and baseline. Excluded from scientific takeaways and city comparisons.');
+    source.text('Global Average: provider, model, and baseline unverified. Excluded from calculated comparisons.');
   } else {
-    source.text(`World Bank CCKP · annual mean temperature · multi-model median · 0.25° grid near ${locationNames[location]} (${data[0].grid_latitude}°, ${data[0].grid_longitude}°), not a neighborhood forecast. `);
+    source.text(`World Bank CCKP: annual mean temperature, multi-model median. Grid cell near ${locationNames[location]}: ${data[0].grid_latitude}°, ${data[0].grid_longitude}° (0.25° resolution). `);
     source.append('a').attr('href', 'https://worldbank.github.io/climateknowledgeportal/README.html').text('Source');
   }
   resizeChart();
@@ -265,7 +265,7 @@ try {
   dataByLocation.global = globalData;
   setLocation('global');
 } catch {
-  d3.select('#chart-status').attr('role', 'alert').text('Global temperature data could not be loaded or validated. Please reload the page.');
+  d3.select('#chart-status').attr('role', 'alert').text('Global temperature data could not be loaded or validated.');
   d3.select('#inspect-year').property('disabled', true);
   d3.selectAll('.scenario-button').property('disabled', true);
   d3.select('#temperature-location option[value="global"]').property('disabled', true);
@@ -297,13 +297,13 @@ try {
     const rows = cityRows.filter(d => d.location === city);
     return { city, change: periodMean(rows, 'SSP5-8.5', 2081, 2100) - periodMean(rows, 'SSP5-8.5', 2015, 2034) };
   }).sort((a, b) => a.change - b.change);
-  d3.select('#takeaway').text(`Near Shanghai, the high-emissions pathway averages ${gap.toFixed(2)} °C warmer than the low pathway in 2081–2100. Across our three grid cells, high-pathway late-century temperature increases relative to each cell’s modeled 2015–2034 mean range from ${changes[0].change.toFixed(2)} °C near ${changes[0].city} to ${changes[2].change.toFixed(2)} °C near ${changes[2].city}.`);
+  d3.select('#takeaway').text(`In 2081–2100, the high-emissions average near Shanghai is ${gap.toFixed(2)} °C above the low-emissions average. Under high emissions, increases from each location’s modeled 2015–2034 average range from ${changes[0].change.toFixed(2)} °C near ${changes[0].city} to ${changes[2].change.toFixed(2)} °C near ${changes[2].city}.`);
   setLocation('shanghai');
 } catch {
-  d3.select('#takeaway').text('The sourced city projections are unavailable; no substitute temperature comparison is shown.');
+  d3.select('#takeaway').text('City projections are unavailable. No comparison is shown.');
   d3.select('#comparison-status').attr('role', 'alert').text('City climate data could not be loaded or validated.');
   for (const [key, name] of Object.entries(locationNames).slice(1)) {
-    d3.select(`#temperature-location option[value="${key}"]`).property('disabled', true).text(`${name} — temperature data unavailable`);
+    d3.select(`#temperature-location option[value="${key}"]`).property('disabled', true).text(`${name} (temperature data unavailable)`);
   }
 }
 new ResizeObserver(resizeChart).observe(document.querySelector('#chart'));

@@ -49,11 +49,11 @@ try {
     if (!expectedCities.includes(event.detail.city)) return;
     selected = event.detail.city; selector.property('value', selected); render();
   });
-  d3.select('#city-status').text('All three cities remain visible. Select a city to highlight its reported annual average.');
+  d3.select('#city-status').text('Select a city to highlight its annual average.');
   render();
   new ResizeObserver(render).observe(container);
 } catch {
   d3.select(container).selectAll('*').remove();
   selector.property('disabled', true);
-  d3.select('#city-status').attr('role', 'alert').text('Comparable city data could not be loaded or validated. A 2023 annual mean PM2.5 value in µg/m³ for each of Shanghai, Los Angeles, and Reykjavík from the same source is required; no substitute values are shown.');
+  d3.select('#city-status').attr('role', 'alert').text('2023 PM2.5 data could not be loaded or validated.');
 }

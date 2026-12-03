@@ -4,22 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Compare temperature projections for Shanghai, Los Angeles, and Reykjavík using World Bank CMIP6 data.">
-    <title>Temperature Projections · Three Cities</title>
+    <title>Temperature Projections by City</title>
     <link rel="stylesheet" href="style.css?v=final1">
-    <script type="module" src="vis.js?v=plain1"></script>
-    <script type="module" src="comparison.js?v=final1"></script>
-    <script type="module" src="cities.js?v=final1"></script>
-    <script type="module" src="city_map.js?v=final1"></script>
+    <script type="module" src="vis.js?v=copy2"></script>
+    <script type="module" src="comparison.js?v=copy2"></script>
+    <script type="module" src="cities.js?v=copy2"></script>
+    <script type="module" src="city_map.js?v=copy2"></script>
 </head>
 <body>
     <header>
-        <h1>Temperature Projections</h1>
-        <p>How do temperature projections differ by city and emissions scenario? Compare annual averages near Shanghai, Los Angeles, and Reykjavík from 2015 to 2100 using World Bank climate data.</p>
+        <h1>Temperature Projections by City</h1>
+        <p>Projected warming varies by location and emissions scenario. These charts use World Bank data to compare annual temperatures near Shanghai, Los Angeles, and Reykjavík from 2015 to 2100. City comparisons show regional differences that a global average does not describe.</p>
     </header>
     <main>
             <section class="controls" aria-labelledby="temperature-heading">
                 <h2 id="temperature-heading">Shanghai: three emissions scenarios</h2>
-                <p>Select a city, scenario, and year. The city charts use the same temperature scale.</p>
+                <p>The lines show annual mean temperature. All three cities use the same vertical scale.</p>
                 <div class="scenario-buttons">
                     <button class="scenario-button active" data-scenario="SSP1-2.6" aria-pressed="true" aria-controls="chart" style="--scenario-color: #32966f; --line-style: solid">
                         Low Emissions <small>(SSP1-2.6)</small>
@@ -36,10 +36,10 @@
 
                 <label for="temperature-location">Temperature location:</label>
                 <select id="temperature-location" aria-describedby="temperature-source">
-                    <option value="global">Global Average — legacy data</option>
-                    <option value="shanghai" selected disabled>Shanghai — loading temperature data</option>
-                    <option value="los-angeles" disabled>Los Angeles — loading temperature data</option>
-                    <option value="reykjavik" disabled>Reykjavík — loading temperature data</option>
+                    <option value="global">Global Average (unverified source)</option>
+                    <option value="shanghai" selected disabled>Shanghai (loading)</option>
+                    <option value="los-angeles" disabled>Los Angeles (loading)</option>
+                    <option value="reykjavik" disabled>Reykjavík (loading)</option>
                 </select>
                 <p id="temperature-source" class="source-note" aria-live="polite"></p>
                 <p id="chart-status" role="status">Loading temperature data…</p>
@@ -48,33 +48,33 @@
                 <div class="year-inspection">
                     <label for="inspect-year">Inspect year: <output id="selected-year" for="inspect-year">2100</output></label>
                     <input id="inspect-year" type="range" min="2015" max="2100" step="1" value="2100" disabled aria-describedby="inspection-help">
-                    <p id="inspection-help">Hover or tap the chart, or use this slider with touch or the arrow keys, to compare yearly values.</p>
+                    <p id="inspection-help">Hover over the chart or use the slider to inspect a year. The slider also works with arrow keys.</p>
                     <ul id="year-values" aria-live="polite" aria-atomic="true"></ul>
                 </div>
                 <aside class="futures" aria-labelledby="futures-heading">
                     <h3 id="futures-heading">Low and high emissions · <span id="futures-location">Shanghai</span></h3>
                     <p id="future-summary" aria-live="polite">Loading comparison…</p>
-                    <p class="source-note">This compares scenario medians, not warming above preindustrial levels. It includes both scenarios even when a line is hidden. Projections are not guaranteed outcomes.</p>
+                    <p class="source-note">This difference compares the low and high scenarios, including hidden lines. It is not warming above preindustrial levels.</p>
                 </aside>
             </section>
 
         <section aria-labelledby="comparison-heading">
             <h2 id="comparison-heading">Projected temperature change by city</h2>
-            <p>The line chart shows how warm a place is. These bars instead compare <strong>change from each city and scenario’s modeled 2015–2034 mean</strong>, using the same scale. They follow the year slider and scenario buttons above. This future-period reference is not a preindustrial baseline.</p>
+            <p>Bars show <strong>change from each city and scenario’s modeled 2015–2034 average</strong>. They share a fixed scale and follow the year and scenario controls above. This reference period is not preindustrial.</p>
             <p id="comparison-status" role="status">Loading the linked comparison…</p>
             <div id="warming-chart"></div>
-            <p id="comparison-detail" class="annotation" aria-live="polite">Hover or focus a bar for the calculation. Select a bar to explore its city above.</p>
+            <p id="comparison-detail" class="annotation" aria-live="polite">Hover over or focus a bar for its calculation. Select it to update the line chart.</p>
         </section>
         <section aria-labelledby="conclusion-heading">
             <h2 id="conclusion-heading">Late-century comparison</h2>
             <p id="takeaway">Calculating the late-century comparison…</p>
-            <p>The lines show temperature over time; the bars compare temperature change. These results cover three nearby grid cells, not all cities.</p>
+            <p>The lines show when the scenarios separate; the bars compare changes across cities. These results represent three grid cells, not all cities.</p>
         </section>
         <details id="air-quality-context">
             <summary>Air quality and city map</summary>
             <section class="city-section">
                 <h2>Annual PM2.5 in 2023</h2>
-                <p>PM2.5 measures particle pollution. These 2023 measurements do not represent greenhouse-gas emissions or temperature projections.</p>
+                <p>PM2.5 measures particle pollution, not greenhouse-gas emissions or projected temperature.</p>
 
                 <label for="city-select">Highlight a city:</label>
                 <select id="city-select" disabled>
@@ -87,47 +87,48 @@
 
                 <div class="city-comparison">
                     <div class="map-container">
-                        <h3>City Locations</h3>
-                        <p id="map-city-info" aria-live="polite">Hover or focus a city for its PM2.5 level; click or press Enter to select it in both views.</p>
+                        <h3>City locations</h3>
+                        <p id="map-city-info" aria-live="polite">Hover over or focus a city for PM2.5. Click or press Enter to select it.</p>
                         <div id="city-map"></div>
                     </div>
 
                     <div class="chart-container">
-                        <h3>PM2.5 Comparison</h3>
+                        <h3>PM2.5 comparison</h3>
                         <div id="city-chart"></div>
                         <p id="city-detail" aria-live="polite"></p>
                     </div>
                 </div>
-                <p class="source-note">IQAir, 2023 annual PM2.5 (µg/m³). Monitoring coverage differs; annual means hide daily peaks and neighborhood variation. <a href="https://www.iqair.com/dl/2023_World_Air_Quality_Report.pdf">Report and methodology</a>. Map: Natural Earth via world-atlas.</p>
+                <p class="source-note">Source: IQAir, 2023 annual PM2.5 (µg/m³). Monitoring coverage varies, and annual averages do not show daily or neighborhood differences. <a href="https://www.iqair.com/dl/2023_World_Air_Quality_Report.pdf">Report and methodology</a>. Map: Natural Earth via world-atlas.</p>
             </section>
 
 
         </details>
         <details id="data-notes">
             <summary>Data, scenarios, and limitations</summary>
-            <p><strong>Temperature:</strong> World Bank CCKP, CMIP6 0.25° annual mean air temperature, multi-model median, 2015–2100. The selected cells are Shanghai (31.25°, 121.50°), Los Angeles (34.00°, −118.25°), and Reykjavík (64.25°, −22.00°). They are nearby grid cells, not city-boundary averages, observations, or urban heat-island estimates.</p>
-            <p><strong>Pathways:</strong> SSP1-2.6 is a low-emissions pathway; SSP2-4.5 is intermediate; SSP5-8.5 is very high. The numbers refer to approximate radiative forcing in 2100 (W/m²), not degrees of warming. These pathways describe global assumptions, not the local emissions of these cities.</p>
-            <p><strong>Calculations:</strong> Each bar subtracts the mean of 2015–2034 for its own city and scenario from that scenario’s selected annual value. The conclusion compares 2081–2100 means to reduce reliance on a single year. Scenario medians contain 28 models for low/intermediate and 29 for high; membership differs. Their difference is a descriptive comparison of these ensembles, not a paired-model causal estimate.</p>
-            <p><strong>Uncertainty:</strong> Projections are conditional, not guaranteed. We show ensemble medians without uncertainty bands because this subset contains no ensemble ranges. Year-to-year variation remains; a selected year alone does not establish a trend.</p>
-            <p><strong>Legacy Global Average:</strong> The original global CSV remains selectable and unchanged, but its provider, model, and temperature baseline have not been verified. It is excluded from the city comparison, creative comparison, and scientific takeaways. Do not compare its absolute values directly with the sourced city series.</p>
-            <p><a href="https://worldbank.github.io/climateknowledgeportal/README.html">World Bank documentation</a> · <a href="city_temperatures.csv">City temperature CSV</a> · <a href="city_temperature_sources.json">Exact source files, models, and coordinates</a> · <a href="https://github.com/pndo06/FinalProject/blob/main/SOURCES.md">Methods and attribution</a></p>
+            <p><strong>Temperature data:</strong> World Bank CCKP, CMIP6 annual mean air temperature, 2015–2100. Values are multi-model medians for 0.25° grid cells near Shanghai (31.25°, 121.50°), Los Angeles (34.00°, −118.25°), and Reykjavík (64.25°, −22.00°). They are not observations, citywide averages, or neighborhood forecasts.</p>
+            <p><strong>Scenarios:</strong> SSP1-2.6 represents low emissions, SSP2-4.5 intermediate emissions, and SSP5-8.5 very high emissions. These are global scenarios, not city emissions estimates. The numbers indicate approximate radiative forcing in 2100 (W/m²), not temperature change.</p>
+            <p><strong>Calculations:</strong> Each bar subtracts its city and scenario’s 2015–2034 average from the selected annual value. The late-century comparison uses 2081–2100 averages to reduce single-year variation.</p>
+            <p><strong>Models:</strong> The low and intermediate scenarios include 28 models; the high scenario includes 29. Model membership differs, so differences between ensemble medians are not paired-model causal estimates.</p>
+            <p><strong>Uncertainty:</strong> Projections depend on scenario assumptions and are not guaranteed outcomes. This dataset contains medians without model ranges, so uncertainty bands are not shown. One annual value does not establish a trend.</p>
+            <p><strong>Global Average:</strong> The original global dataset has an unverified provider, model, and temperature baseline. It remains selectable but is excluded from calculated comparisons and findings. Its absolute values cannot be directly compared with the city data.</p>
+            <p><a href="https://worldbank.github.io/climateknowledgeportal/README.html">World Bank documentation</a> · <a href="city_temperatures.csv">City temperature CSV</a> · <a href="city_temperature_sources.json">Source files and grid coordinates</a> · <a href="https://github.com/pndo06/FinalProject/blob/main/SOURCES.md">Methods and attribution</a></p>
             <p>Source: World Bank CCKP; CMIP6 modeling groups, WCRP, and ESGF. Derived subset retains the source files’ CC BY-SA 4.0 attribution and applicable terms.</p>
         </details>
         <section id="video" aria-labelledby="video-heading">
             <h2 id="video-heading">Project demonstration</h2>
-            <p>The narrated demonstration will be linked here after the team records and uploads it.</p>
+            <p>The video link will be added after recording.</p>
             <!-- Replace the paragraph above with a public YouTube watch link once uploaded. No placeholder URL. -->
         </section>
         <details id="prototype-notes">
-            <summary>Initial prototype write-up (archived November 18)</summary>
+            <summary>Initial prototype write-up (November 18)</summary>
             <section aria-labelledby="prototype-heading">
                 <h2 id="prototype-heading">Initial prototype write-up</h2>
                 <h3 id="progress-heading">What have we done so far?</h3>
-                <p>We have built an interactive prototype comparing local air quality with separate temperature projections. A D3 bar chart shows IQAir’s reported 2023 annual PM2.5 averages for Shanghai, Los Angeles, and Reykjavík, using the same year and units for all three cities. Selecting a city highlights its bar and updates its reported value while keeping all three cities visible. The D3 line chart keeps the original global series and adds 774 World Bank climate-grid records near the three cities, covering 2015 through 2100 under the same three scenarios. Users can hover or tap the temperature chart, or use the keyboard-accessible year slider, to compare yearly values while the scenario scale stays fixed for the selected location. The temperature location selector updates the lines, location label, tooltips, and yearly values for Global Average, Shanghai, Los Angeles, or Reykjavík. We have also added readable selection states and messages for empty selections or unavailable data.</p>
+                <p>We built a D3 line chart with three emissions scenarios and a year slider. It includes the original global series and 774 sourced temperature records near three cities. A separate bar chart compares reported PM2.5 averages for 2023. Location controls, scenario buttons, and tooltips update the displayed values.</p>
             </section>
             <section aria-labelledby="challenges-heading">
                 <h3 id="challenges-heading">What will be most challenging to design, and why?</h3>
-                <p>The most challenging design problem is comparing city-level pollution and global climate outcomes without suggesting that they measure the same thing. The bar chart uses annual PM2.5 concentrations, while the line chart uses temperature values across different future scenarios. We need concise explanations that preserve this distinction and make the two interactions easy to understand. Monitoring coverage differs across cities, and a citywide annual average can hide daily peaks and neighborhood differences. The city temperature series represent nearby 0.25-degree climate-grid cells rather than neighborhood forecasts, and the original global dataset still needs its source verified. Our next step is to refine the guided explanation using feedback on the comparisons and the amount of context viewers need.</p>
+                <p>The main design challenge is comparing locations without mixing different measurements. PM2.5 describes particle pollution, while the temperature data describes climate projections. The projections represent nearby grid cells rather than neighborhoods. Clear units, reference periods, and source notes are needed to explain these differences.</p>
             </section>
 
 

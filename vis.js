@@ -1,6 +1,6 @@
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
 
-import { periodMean, averageCities } from './climate.mjs';
+import { periodMean, averageCities } from './climate.mjs?v=citymean1';
 
 // Vis settings
 const colors = {

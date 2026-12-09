@@ -19,7 +19,7 @@ The three facts were transcribed from the 2023 columns and cross-checked against
 
 ## Existing global scenarios — all_scenarios.csv
 
-This file is preserved byte-for-byte from the original repository. It contains 258 rows: 86 annual values per scenario for 2015–2100, labeled SSP1-2.6, SSP2-4.5, SSP5-8.5. The original provider, model/ensemble, aggregation method, and temperature baseline were not supplied. The page explicitly discloses this gap. Do not relabel these values as city forecasts or interpret them as warming above a historical baseline without verifying the original source. The sourced city-grid series below are stored separately and are not generated from this global file.
+This file is preserved byte-for-byte for repository history and is no longer loaded by the website. It contains 258 rows: 86 annual values per scenario for 2015–2100, labeled SSP1-2.6, SSP2-4.5, SSP5-8.5. The original provider, model/ensemble, aggregation method, and temperature baseline were not supplied. It is not used in the displayed city average. Do not relabel these values as city forecasts or interpret them as warming above a historical baseline without verifying the original source. The sourced city-grid series below are stored separately and are not generated from this global file.
 
 ## City temperature projections — city_temperatures.csv
 
@@ -40,11 +40,11 @@ The World Bank: Climate Change Knowledge Portal CMIP6 0.25-degree data; source C
 
 Method: choose the nearest latitude and longitude coordinates in each source NetCDF, then copy the annual value for each city, scenario and year. Verify the file’s scenario, annual aggregation, median statistic, degrees-Celsius units, and all 86 time-coordinate years. Store 774 records (3 × 3 × 86) in a small local CSV. The source product is already annual; no averaging across months or dates was needed. Values are rounded to the source’s two-decimal precision. `scripts/extract_city_temperatures.py` reproduces extraction with HTTP byte ranges and SciPy’s NetCDF header reader, without downloading entire global rasters. NumPy/SciPy are preprocessing tools only; no browser dependencies were added.
 
-These are projections for a climate-grid cell near each location, not city-boundary averages, neighborhood forecasts, observations or urban heat-island estimates. The ensemble includes 28 models for SSP1-2.6 and SSP2-4.5 and 29 for SSP5-8.5; cross-scenario membership differs. Median lines do not display the source’s model spread or imply certainty. The original Global Average series remains a separate, unchanged project dataset with its previously undocumented provenance; it is not used to generate city data. PM2.5 measurements are separate and have no role in the temperature extraction.
+These are projections for a climate-grid cell near each location, not city-boundary averages, neighborhood forecasts, observations or urban heat-island estimates. The ensemble includes 28 models for SSP1-2.6 and SSP2-4.5 and 29 for SSP5-8.5; cross-scenario membership differs. Median lines do not display the source’s model spread or imply certainty. The original global file remains an unused project artifact; it is not used to generate city data or averages. PM2.5 measurements are separate and have no role in the temperature extraction.
 
 ## Final article calculations (December 2, 2026)
 
-`climate.mjs` computes arithmetic means of the published, two-decimal annual median series. A warming-comparison bar is the selected annual value minus the **2015–2034 mean for the same city and scenario**. This modeled reference period is deliberately labeled; it is not historical observations or a preindustrial baseline. All bars use one fixed domain across all three cities, all scenarios, and all 86 years, including negative changes. The line chart retains absolute annual temperature and uses the same vertical domain for all sourced cities and scenario selections. The unverified global series uses its own labeled scale and is excluded from every city-derived claim.
+`climate.mjs` computes arithmetic means of the published, two-decimal annual median series. A warming-comparison bar is the selected annual value minus the **2015–2034 mean for the same city and scenario**. This modeled reference period is deliberately labeled; it is not historical observations or a preindustrial baseline. All bars use one fixed domain across all three cities, all scenarios, and all 86 years, including negative changes. The line chart retains absolute annual temperature and uses the same vertical domain for all sourced cities and scenario selections. The city average uses the same vertical scale as the individual cities.
 
 The low/high annual difference subtracts the selected city's low-pathway median from its high-pathway median for the same year. It remains explicitly visible when lines are hidden, so filtering cannot silently redefine the comparison. The shaded line-chart region and its annotation use **2081–2100 means**; those annotations are labeled separately from the annual slider values. This is a comparison of scenario ensemble summaries, not a paired-model causal estimate. Scenario membership differs, and no model-spread intervals were extracted.
 
@@ -57,3 +57,7 @@ Reproducible late-century summary, in °C:
 | Reykjavík | 5.1420 | 7.3345 | 2.1925 | 2.4755 |
 
 Run `node --test tests/climate.test.mjs` for independent checks of all 774 annual changes and the narrative numbers. Run `python3 tests/check_data.py` for completeness, source metadata, and prototype archive checks. Original data files and extraction scripts remain unchanged.
+
+## Averages amongst cities (December 9, 2026)
+
+For each year and scenario, `averageCities` in `climate.mjs` calculates `(Shanghai + Los Angeles + Reykjavík) / 3` from the validated city CSV. Each city grid cell receives equal weight. This averages three model-median series; it is not a global average, an area/population-weighted statistic, or a newly pooled ensemble median. No original CSV was modified. The 2100 low, intermediate, and high averages are 14.65, 15.53, and 17.90 °C respectively.

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { periodMean, warming, cities, scenarios } from '../climate.mjs';
+import { periodMean, warming, cities, scenarios, averageCities } from '../climate.mjs';
 const lines = readFileSync(new URL('../city_temperatures.csv', import.meta.url), 'utf8').trim().split('\n');
 const keys = lines.shift().split(',');
 const rows = lines.map(line => Object.fromEntries(line.split(',').map((value, i) => [keys[i], ['year', 'temperature_c'].includes(keys[i]) ? +value : value])));
@@ -46,4 +46,16 @@ test('missing, duplicate, and nonnumeric averaging inputs are rejected', () => {
   assert.throws(() => periodMean([...local, local[0]], scenarios[0], 2015, 2034));
   assert.throws(() => warming(local, scenarios[0], 2101));
   assert.throws(() => periodMean(local.map((d, i) => i === 0 ? { ...d, temperature_c: NaN } : d), scenarios[0], 2015, 2034));
+});
+
+test('city averages use all three sourced locations for every scenario and year', () => {
+  const averages = averageCities(rows);
+  assert.equal(averages.length, 258);
+  for (const average of averages) {
+    const values = rows.filter(d => d.year === average.year && d.scenario === average.scenario);
+    assert.equal(values.length, 3);
+    assert.equal(average.temperature_c, values.reduce((sum, d) => sum + d.temperature_c, 0) / 3);
+  }
+  assert.equal(averages.find(d => d.year === 2100 && d.scenario === 'SSP5-8.5').temperature_c.toFixed(2), '17.90');
+  assert.throws(() => averageCities(rows.slice(1)));
 });

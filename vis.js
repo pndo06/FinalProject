@@ -1,6 +1,6 @@
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
 
-import { periodMean } from './climate.mjs';
+import { periodMean, averageCities } from './climate.mjs';
 
 // Vis settings
 const colors = {
@@ -18,14 +18,14 @@ const names = {
 let data = [];
 let active = new Set(Object.keys(names));
 let selectedYear = 2100;
-let selectedLocation = 'global';
+let selectedLocation = 'cities-average';
 let requestedLocation = 'shanghai';
 let cityRows = [];
 function publishState() {
   document.dispatchEvent(new CustomEvent('climate-state', { detail: { year: selectedYear, location: locationNames[selectedLocation], scenarios: [...active], rows: cityRows } }));
 }
 document.addEventListener('climate-state-request', publishState);
-const locationNames = { global: 'Global Average', shanghai: 'Shanghai', 'los-angeles': 'Los Angeles', reykjavik: 'Reykjavík' };
+const locationNames = { 'cities-average': 'Averages amongst cities', shanghai: 'Shanghai', 'los-angeles': 'Los Angeles', reykjavik: 'Reykjavík' };
 const dataByLocation = {};
 
 const margin = { top: 25, right: 30, bottom: 60, left: 75 };
@@ -67,7 +67,7 @@ chart.append("text").attr("class", "y-label")
   .attr("x", -height / 2)
   .attr("y", -50)
   .attr("text-anchor", "middle")
-  .text("Global Temperature (°C)");
+  .text("Temperature (°C)");
 
 // Grid
 const grid = chart.append("g").attr("class", "grid");
@@ -160,14 +160,11 @@ function inspectYear(year, showTooltip = false) {
   d3.select('#futures-location').text(locationNames[selectedLocation]);
   const low = data.find(d => d.year === year && d.scenario === 'SSP1-2.6');
   const high = data.find(d => d.year === year && d.scenario === 'SSP5-8.5');
-  if (selectedLocation !== 'global' && low && high) {
+  if (low && high) {
     const difference = high.temperature_c - low.temperature_c;
     d3.select('#future-summary').text(`${year}: low emissions ${low.temperature_c.toFixed(2)} °C; high emissions ${high.temperature_c.toFixed(2)} °C. Difference: ${Math.abs(difference).toFixed(2)} °C ${difference >= 0 ? 'warmer' : 'cooler'} under high emissions.`);
     const gap = periodMean(data, 'SSP5-8.5', 2081, 2100) - periodMean(data, 'SSP1-2.6', 2081, 2100);
-    d3.select('#line-annotation').text(`Shaded period (2081–2100): the high-emissions average is ${gap.toFixed(2)} °C above the low-emissions average near ${locationNames[selectedLocation]}.`);
-  } else {
-    d3.select('#future-summary').text('Select a city for this comparison. The global data source is unverified.');
-    d3.select('#line-annotation').text('The shaded period is 2081–2100. Global data are excluded from findings because their source and baseline are unverified.');
+    d3.select('#line-annotation').text(`2081–2100 average, ${locationNames[selectedLocation]}: high emissions are ${gap.toFixed(2)} °C above low emissions.`);
   }
   publishState();
 }
@@ -221,7 +218,7 @@ function setLocation(location) {
   data = dataByLocation[location];
   const years = d3.extent(data, d => d.year);
   x.domain(years);
-  const [minTemp, maxTemp] = d3.extent(location === 'global' ? data : cityRows, d => d.temperature_c);
+  const [minTemp, maxTemp] = d3.extent(cityRows, d => d.temperature_c);
   const padding = Math.max((maxTemp - minTemp) * 0.12, 0.1);
   y.domain([minTemp - padding, maxTemp + padding]).nice();
   selectedYear = Math.max(years[0], Math.min(years[1], selectedYear));
@@ -232,8 +229,8 @@ function setLocation(location) {
   chart.select('.y-label').text('Temperature (°C)');
   svg.attr('aria-label', `${locationNames[location]} annual temperature projections in degrees Celsius. Use the controls for exact values.`);
   const source = d3.select('#temperature-source');
-  if (location === 'global') {
-    source.text('Global Average: provider, model, and baseline unverified. Excluded from calculated comparisons.');
+  if (location === 'cities-average') {
+    source.text('World Bank CCKP: equal-weight average of the three city grid-cell series for each scenario and year.');
   } else {
     source.text(`World Bank CCKP: annual mean temperature, multi-model median. Grid cell near ${locationNames[location]}: ${data[0].grid_latitude}°, ${data[0].grid_longitude}° (0.25° resolution). `);
     source.append('a').attr('href', 'https://worldbank.github.io/climateknowledgeportal/README.html').text('Source');
@@ -244,7 +241,7 @@ function setLocation(location) {
 d3.select('#temperature-location').on('change', event => {
   requestedLocation = event.target.value;
   setLocation(requestedLocation);
-  if (event.target.value !== 'global') document.dispatchEvent(new CustomEvent('city-selected', { detail: { city: locationNames[event.target.value] } }));
+  if (event.target.value !== 'cities-average') document.dispatchEvent(new CustomEvent('city-selected', { detail: { city: locationNames[event.target.value] } }));
 });
 document.addEventListener('city-selected', event => {
   const key = Object.keys(locationNames).find(key => locationNames[key] === event.detail.city);
@@ -254,28 +251,7 @@ document.addEventListener('city-selected', event => {
   }
 });
 
-// Reject malformed data rather than silently dropping scenario values.
-try {
-  const globalData = await d3.csv('all_scenarios.csv', d => ({
-    year: d.year?.trim() ? +d.year : NaN,
-    temperature_c: d.global_temp_c?.trim() ? +d.global_temp_c : NaN,
-    scenario: d.scenario?.trim(),
-  }));
-  if (!globalData.length || globalData.some(d => !Number.isInteger(d.year) || !Number.isFinite(d.temperature_c) || !Object.hasOwn(names, d.scenario)) ||
-      new Set(globalData.map(d => `${d.scenario}:${d.year}`)).size !== globalData.length ||
-      Object.keys(names).some(scenario => !globalData.some(d => d.scenario === scenario)) ||
-      d3.min(globalData, d => d.year) === d3.max(globalData, d => d.year)) {
-    throw new Error('Invalid scenario data');
-  }
-  dataByLocation.global = globalData;
-  setLocation('global');
-} catch {
-  d3.select('#chart-status').attr('role', 'alert').text('Global temperature data could not be loaded or validated.');
-  d3.select('#inspect-year').property('disabled', true);
-  d3.selectAll('.scenario-button').property('disabled', true);
-  d3.select('#temperature-location option[value="global"]').property('disabled', true);
-}
-
+// Reject malformed city data before calculating averages.
 try {
   const cityData = await d3.csv('city_temperatures.csv', d => ({
     ...d,
@@ -292,6 +268,8 @@ try {
     throw new Error('Incomplete city projections');
   }
   cityRows = cityData;
+  dataByLocation['cities-average'] = averageCities(cityData);
+  d3.select('#temperature-location option[value="cities-average"]').property('disabled', false);
   for (const [key, name] of Object.entries(locationNames).slice(1)) {
     dataByLocation[key] = cityData.filter(d => d.location === name);
     d3.select(`#temperature-location option[value="${key}"]`).property('disabled', false).text(name);
@@ -306,6 +284,10 @@ try {
   d3.select('#takeaway').text(`In 2081–2100, high-emissions averages are ${laMean.toFixed(2)} °C near Los Angeles and ${shMean.toFixed(2)} °C near Shanghai. The increase from each location’s modeled 2015–2034 average is larger near Shanghai (${shChange.toFixed(2)} °C) than Los Angeles (${laChange.toFixed(2)} °C). Near Shanghai, the high-emissions average is ${gap.toFixed(2)} °C above low emissions.`);
   setLocation(requestedLocation);
 } catch {
+  d3.select('#chart-status').attr('role', 'alert').text('City temperature data could not be loaded or validated.');
+  d3.select('#inspect-year').property('disabled', true);
+  d3.selectAll('.scenario-button').property('disabled', true);
+  d3.select('#temperature-location option[value="cities-average"]').property('disabled', true);
   d3.select('#takeaway').text('City projections are unavailable. No comparison is shown.');
   d3.select('#comparison-status').attr('role', 'alert').text('City climate data could not be loaded or validated.');
   for (const [key, name] of Object.entries(locationNames).slice(1)) {

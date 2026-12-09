@@ -13,3 +13,12 @@ export function warming(rows, scenario, year) {
   const baseline = periodMean(rows, scenario, 2015, 2034);
   return { value: value.temperature_c, baseline, change: value.temperature_c - baseline };
 }
+
+export function averageCities(rows) {
+  return scenarios.flatMap(scenario => Array.from({ length: 86 }, (_, index) => {
+    const year = 2015 + index;
+    const values = cities.map(city => rows.find(d => d.location === city && d.scenario === scenario && d.year === year)?.temperature_c);
+    if (values.some(value => !Number.isFinite(value))) throw new Error('Incomplete city average');
+    return { year, scenario, temperature_c: values.reduce((sum, value) => sum + value, 0) / cities.length };
+  }));
+}

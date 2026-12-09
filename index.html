@@ -6,10 +6,10 @@
     <meta name="description" content="Compare temperature projections for Shanghai, Los Angeles, and Reykjavík using World Bank CMIP6 data.">
     <title>Temperature Projections by City</title>
     <link rel="stylesheet" href="style.css?v=final1">
-    <script type="module" src="vis.js?v=audit1"></script>
-    <script type="module" src="comparison.js?v=audit1"></script>
-    <script type="module" src="cities.js?v=audit1"></script>
-    <script type="module" src="city_map.js?v=audit1"></script>
+    <script type="module" src="vis.js?v=citymean1"></script>
+    <script type="module" src="comparison.js?v=citymean1"></script>
+    <script type="module" src="cities.js?v=citymean1"></script>
+    <script type="module" src="city_map.js?v=citymean1"></script>
 </head>
 <body>
     <header>
@@ -36,7 +36,7 @@
 
                 <label for="temperature-location">Temperature location:</label>
                 <select id="temperature-location" aria-describedby="temperature-source">
-                    <option value="global">Global Average (unverified source)</option>
+                    <option value="cities-average" disabled>Averages amongst cities</option>
                     <option value="shanghai" selected disabled>Shanghai (loading)</option>
                     <option value="los-angeles" disabled>Los Angeles (loading)</option>
                     <option value="reykjavik" disabled>Reykjavík (loading)</option>
@@ -110,7 +110,7 @@
             <p><strong>Calculations:</strong> Each bar subtracts its city and scenario’s 2015–2034 average from the selected annual value. The late-century comparison uses 2081–2100 averages to reduce single-year variation.</p>
             <p><strong>Models:</strong> The low and intermediate scenarios include 28 models; the high scenario includes 29. Model membership differs, so differences between ensemble medians are not paired-model causal estimates.</p>
             <p><strong>Uncertainty:</strong> Projections depend on scenario assumptions and are not guaranteed outcomes. This dataset contains medians without model ranges, so uncertainty bands are not shown. One annual value does not establish a trend.</p>
-            <p><strong>Global Average:</strong> The original global dataset has an unverified provider, model, and temperature baseline. It remains selectable but is excluded from calculated comparisons and findings. Its absolute values cannot be directly compared with the city data.</p>
+            <p><strong>Averages amongst cities:</strong> This is the equal-weight arithmetic mean of the Shanghai, Los Angeles, and Reykjavík grid-cell series for each year and scenario. It is not a global temperature average or a pooled model median.</p>
             <p><a href="https://worldbank.github.io/climateknowledgeportal/README.html">World Bank documentation</a> · <a href="city_temperatures.csv">City temperature CSV</a> · <a href="city_temperature_sources.json">Source files and grid coordinates</a> · <a href="https://github.com/pndo06/FinalProject/blob/main/SOURCES.md">Methods and attribution</a></p>
             <p>Source: World Bank CCKP; CMIP6 modeling groups, WCRP, and ESGF. Derived subset retains the source files’ CC BY-SA 4.0 attribution and applicable terms.</p>
         </details>
@@ -124,7 +124,7 @@
             <section aria-labelledby="prototype-heading">
                 <h2 id="prototype-heading">Initial prototype write-up</h2>
                 <h3 id="progress-heading">What have we done so far?</h3>
-                <p>We built a D3 line chart with three emissions scenarios and a year slider. It includes the original global series and 774 sourced temperature records near three cities. A separate bar chart compares reported PM2.5 averages for 2023. Location controls, scenario buttons, and tooltips update the displayed values.</p>
+                <p>We built a D3 line chart with three emissions scenarios and a year slider. It includes 774 sourced temperature records near three cities and their calculated average. A separate bar chart compares reported PM2.5 averages for 2023. Location controls, scenario buttons, and tooltips update the displayed values.</p>
             </section>
             <section aria-labelledby="challenges-heading">
                 <h3 id="challenges-heading">What will be most challenging to design, and why?</h3>

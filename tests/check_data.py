@@ -40,8 +40,8 @@ class LocationOptions(HTMLParser):
 html = (root / 'index.html').read_text()
 parser = LocationOptions()
 parser.feed(html)
-assert [option['value'] for option in parser.options] == ['global', 'shanghai', 'los-angeles', 'reykjavik']
-assert 'disabled' not in parser.options[0]
+assert [option['value'] for option in parser.options] == ['cities-average', 'shanghai', 'los-angeles', 'reykjavik']
+assert 'disabled' in parser.options[0]
 assert 'selected' in parser.options[1]
 assert all('disabled' in option for option in parser.options[1:])
 archive = (root / 'PROTOTYPE.md').read_text()
